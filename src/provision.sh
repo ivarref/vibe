@@ -39,6 +39,7 @@ apt-get install -y --no-install-recommends      \
         socat                                   \
         bat                                     \
         bpftrace                                \
+        strace                                  \
         netcat-openbsd                          \
         neovim                                  \
         wget                                    \
