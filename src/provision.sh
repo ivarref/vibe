@@ -147,6 +147,8 @@ ln -sf "$(which batcat)" "$HOME/.local/bin/bat"
 # Install Mise
 curl https://mise.run | sh
 echo 'eval "$(~/.local/bin/mise activate bash)"' >> .bashrc
+echo >> /root/.config/fish/config.fish
+echo 'eval "$(~/.local/bin/mise activate fish)"' >> /root/.config/fish/config.fish
 
 cat > "$HOME/.config/fish/config.fish" <<'FISH'
 if status is-interactive
@@ -205,5 +207,13 @@ rm ./linux-install.sh
 
 # Install claude
 curl -fsSL https://claude.ai/install.sh | bash
+
+# Install linuxbrew
+touch /.dockerenv
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+echo >> /root/.config/fish/config.fish
+echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"' >> /root/.config/fish/config.fish
+echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >> /root/.bashrc
 
 # Done provisioning. vibe powers off the VM after checking that this script succeeded.
