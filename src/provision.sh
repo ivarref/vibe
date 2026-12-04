@@ -102,7 +102,7 @@ shopt -s histappend
 # Write history after every command
 PROMPT_COMMAND+=("history -a")
 
-export EDITOR=neovim
+export EDITOR=nvim
 
 export MANPAGER="sh -c 'sed -u -e \"s/\\x1B\[[0-9;]*m//g; s/.\\x08//g\" | bat -p -lman'"
 EOF
